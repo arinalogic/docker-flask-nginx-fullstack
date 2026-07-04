@@ -1,0 +1,32 @@
+services:
+  backend:
+    image: arinadev2026/autodeploy-flask_vibecode_app:latest
+    container_name: flask_backend_app
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    image: nginx:alpine
+    container_name: nginx_frontend_app
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    networks:
+      - app-network
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+
+networks:
+  app-network:
+    driver: bridge

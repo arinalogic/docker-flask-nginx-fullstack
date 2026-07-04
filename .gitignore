@@ -1,0 +1,21 @@
+# Личное руководство и шпаргалки (не для GitHub)
+GUIDE_FULLSTACK.md
+DOCKER_INSTRUCTIONS.md
+
+# Локальные файлы окружения Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+ENV/
+env/
+
+# Системные файлы Windows
+Thumbs.db
+Desktop.ini
+
+# Локальные настройки IDE (Cursor / VS Code)
+.vscode/
+.idea/
